@@ -23,9 +23,9 @@ window.FF_CONFIG = {
   /* Checkout links for the one-off 12-week programs (people whose
      budget is under $100 land on these). */
   checkout: {
-    "fat-loss":      "",
-    "build-muscle":  "",
-    "mens-physique": ""
+    "fat-loss":      "https://final-form-app.web.app/p/the-12-week-fat-loss-program/one-time",
+    "build-muscle":  "https://final-form-app.web.app/p/the-12-week-build-muscle-program/one-time",
+    "mens-physique": "https://final-form-app.web.app/p/classic-physique-plan/one-time"
   },
 
   /* Prices shown on the one-off program pages, e.g. "$79".
