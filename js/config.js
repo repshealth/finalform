@@ -25,7 +25,7 @@ window.FF_CONFIG = {
   checkout: {
     "fat-loss":      "https://final-form-app.web.app/p/the-12-week-fat-loss-program/one-time",
     "build-muscle":  "https://final-form-app.web.app/p/the-12-week-build-muscle-program/one-time",
-    "mens-physique": "https://final-form-app.web.app/p/classic-physique-plan/one-time"
+    "competition":   "https://final-form-app.web.app/p/classic-physique-plan/one-time"
   },
 
   /* Prices shown on the one-off program pages, e.g. "$79".
@@ -33,7 +33,7 @@ window.FF_CONFIG = {
   price: {
     "fat-loss":      "",
     "build-muscle":  "",
-    "mens-physique": ""
+    "competition":   ""
   },
 
   /* Video on the call-booked page. A YouTube or Vimeo link, or a path

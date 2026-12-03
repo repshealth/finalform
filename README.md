@@ -12,7 +12,7 @@ The budget answer decides whether they can afford coaching. If they can, they bo
 | --- | --- | --- |
 | Under $100 a month | Fat loss | `fat-loss.html`, the one-off 12-week fat loss program |
 | Under $100 a month | Build muscle | `build-muscle.html`, the one-off 12-week build muscle program |
-| Under $100 a month | Men's physique | `mens-physique.html`, the one-off 12-week men's physique program |
+| Under $100 a month | Competition | `competition.html`, the one-off 12-week competition program |
 | $150+ or $200+ a month | Any | `book-call.html`, "we can help", with the Calendly booking embedded |
 
 Once someone books on `book-call.html`, they're sent to `call-booked.html`: the call confirmation, a video from Dallas and a button to confirm the call on WhatsApp.
@@ -38,7 +38,7 @@ Every link and number lives in this one file, and every page reads from it. Anyt
 | Path | What it is |
 | --- | --- |
 | `index.html` | Homepage and quiz |
-| `fat-loss.html`, `build-muscle.html`, `mens-physique.html` | One-off program pages. **Generated:** edit the copy in `scripts/build_goals.py`, then run `python3 scripts/build_goals.py` |
+| `fat-loss.html`, `build-muscle.html`, `competition.html` | One-off program pages. **Generated:** edit the copy in `scripts/build_goals.py`, then run `python3 scripts/build_goals.py` |
 | `book-call.html` | Thank-you page for higher budgets, with the Calendly embed |
 | `call-booked.html` | Call confirmation, video and WhatsApp |
 | `js/config.js` | All links and numbers |
