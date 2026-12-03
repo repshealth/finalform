@@ -41,13 +41,44 @@ window.FF_CONFIG = {
   callVideo: "",
 
   /* Client transformations for the "Results" section on the homepage.
-     Put each photo in images/results/ (a before-and-after side by side
-     works best, portrait or square) and add a line here. Until at least
-     one is added, the whole section stays hidden.
+     Shown in this order in the slider. Put each photo in images/results/
+     (a before-and-after side by side) and add a line here. name, result
+     and detail are optional captions. With none listed, the section hides.
 
      Example:
        { image: "images/results/marcus.jpg", name: "Marcus", result: "Down 18 lbs", detail: "12 weeks, fat loss" },
   */
   results: [
+    { image: "images/results/01.webp" },
+    { image: "images/results/02.webp" },
+    { image: "images/results/03.webp" },
+    { image: "images/results/04.webp" },
+    { image: "images/results/05.webp" },
+    { image: "images/results/06.webp" },
+    { image: "images/results/07.webp" },
+    { image: "images/results/08.webp" },
+    { image: "images/results/09.webp" },
+    { image: "images/results/10.webp" },
+    { image: "images/results/11.webp" },
+    { image: "images/results/12.webp" },
+    { image: "images/results/13.webp" },
+    { image: "images/results/14.webp" },
+    { image: "images/results/15.webp" },
+    { image: "images/results/16.webp" },
+    { image: "images/results/17.webp" },
+    { image: "images/results/18.webp" },
+    { image: "images/results/19.webp" },
+    { image: "images/results/20.webp" },
+    { image: "images/results/21.webp" },
+    { image: "images/results/22.webp" },
+    { image: "images/results/23.webp" },
+    { image: "images/results/24.webp" },
+    { image: "images/results/25.webp" },
+    { image: "images/results/26.webp" },
+    { image: "images/results/27.webp" },
+    { image: "images/results/28.webp" },
+    { image: "images/results/29.webp" },
+    { image: "images/results/30.webp" },
+    { image: "images/results/31.webp" }
   ]
 };

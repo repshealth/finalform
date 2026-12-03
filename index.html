@@ -30,6 +30,7 @@
       <a href="#top" class="ff-brand"><img src="images/logo-mark.png" alt="Final Form Physique"><span>Final Form</span></a>
       <ul class="ff-nav-links">
         <li><a href="#programs">Who It's For</a></li>
+        <li><a href="#results">Results</a></li>
         <li><a href="#coaching">The Coaching</a></li>
         <li><a href="#dallas">Meet Dallas</a></li>
         <li><a href="#faq">FAQ</a></li>
@@ -195,12 +196,33 @@
     <div class="ff-shell">
       <div class="ff-head-split">
         <h2 class="ff-h2"><span class="thin">Real clients.</span><br>Real results.</h2>
-        <p class="ff-note">Guys who were already putting the work in. Coaching made sure it showed.</p>
+        <p class="ff-note">Real people who were already putting the work in. Coaching made sure it showed. Swipe through, or tap any one to see it full size.</p>
       </div>
-      <div class="ff-results" id="ffResults"></div>
-      <div style="margin-top:44px;text-align:center"><a href="#quiz" class="ff-btn ff-btn-solid">Apply For Coaching</a></div>
+    </div>
+
+    <div class="ff-tf" id="ffTf" tabindex="0" aria-roledescription="carousel" aria-label="Client transformations">
+      <div class="ff-tf-track" id="ffTfTrack"></div>
+      <button type="button" class="ff-tf-arrow ff-tf-prev" id="ffTfPrev" aria-label="Previous transformation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="ff-tf-arrow ff-tf-next" id="ffTfNext" aria-label="Next transformation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+
+    <div class="ff-shell">
+      <div class="ff-tf-bar">
+        <span class="ff-tf-count"><b id="ffTfNow">01</b> / <span id="ffTfTotal">01</span></span>
+        <div class="ff-tf-progress"><span id="ffTfProgress"></span></div>
+        <a href="#quiz" class="ff-btn ff-btn-solid ff-btn-sm">Apply For Coaching</a>
+      </div>
+      <div class="ff-tf-thumbs" id="ffTfThumbs" aria-label="Choose a transformation"></div>
     </div>
   </section>
+
+  <div class="ff-lb" id="ffLb" hidden role="dialog" aria-modal="true" aria-label="Transformation">
+    <button type="button" class="ff-lb-close" id="ffLbClose" aria-label="Close">&times;</button>
+    <button type="button" class="ff-tf-arrow ff-lb-prev" id="ffLbPrev" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <img id="ffLbImg" alt="">
+    <button type="button" class="ff-tf-arrow ff-lb-next" id="ffLbNext" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <p class="ff-lb-count" id="ffLbCount"></p>
+  </div>
 
   <!-- ─── MEET DALLAS ─────────────────────────────────────────── -->
   <section class="ff-sec" id="dallas">
@@ -414,28 +436,157 @@
     if (!isOpen) item.classList.add('open');
   });
 
-  /* Client results */
-  var results = (CFG.results || []).filter(function (r) { return r && r.image; });
-  if (results.length) {
-    var grid = document.getElementById('ffResults');
-    results.forEach(function (r) {
-      var fig = document.createElement('figure');
-      fig.className = 'ff-result-card';
+  /* Client results: transformation slider */
+  (function () {
+    var results = (CFG.results || []).filter(function (r) { return r && r.image; });
+    if (!results.length) return;
+    var section = document.getElementById('results');
+    var wrap = document.getElementById('ffTf');
+    var track = document.getElementById('ffTfTrack');
+    var thumbs = document.getElementById('ffTfThumbs');
+    var now = document.getElementById('ffTfNow');
+    var bar = document.getElementById('ffTfProgress');
+    var lb = document.getElementById('ffLb'), lbImg = document.getElementById('ffLbImg'), lbCount = document.getElementById('ffLbCount');
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var current = 0, timer = null, userTouched = false;
+
+    document.getElementById('ffTfTotal').textContent = pad(results.length);
+
+    results.forEach(function (r, i) {
+      var alt = (r.name ? r.name + "'s" : 'Client') + ' before and after';
+      var slide = document.createElement('figure');
+      slide.className = 'ff-tf-slide';
+      slide.setAttribute('aria-label', (i + 1) + ' of ' + results.length);
+      slide.innerHTML = '<button type="button" class="ff-tf-open" aria-label="View full size"><span class="ff-tf-tag ff-tf-before">Before</span><span class="ff-tf-tag ff-tf-after">After</span></button>';
       var img = document.createElement('img');
-      img.src = r.image; img.loading = 'lazy';
-      img.alt = (r.name ? r.name + "'s" : 'Client') + ' transformation';
-      fig.appendChild(img);
-      if (r.name || r.result || r.detail) {
+      img.src = r.image; img.alt = alt; img.loading = i < 4 ? 'eager' : 'lazy'; img.draggable = false;
+      slide.querySelector('button').appendChild(img);
+      if (r.result || r.name || r.detail) {
         var cap = document.createElement('figcaption');
         if (r.result) { var b = document.createElement('b'); b.textContent = r.result; cap.appendChild(b); }
         var line = [r.name, r.detail].filter(Boolean).join(' · ');
         if (line) { var sp = document.createElement('span'); sp.textContent = line; cap.appendChild(sp); }
-        fig.appendChild(cap);
+        slide.appendChild(cap);
       }
-      grid.appendChild(fig);
+      slide.querySelector('button').addEventListener('click', function () {
+        if (i !== current) { go(i); return; }
+        openLb(i);
+      });
+      track.appendChild(slide);
+
+      var t = document.createElement('button');
+      t.type = 'button'; t.className = 'ff-tf-thumb'; t.setAttribute('aria-label', 'Transformation ' + (i + 1));
+      var ti = document.createElement('img'); ti.src = r.image; ti.alt = ''; ti.loading = 'lazy';
+      t.appendChild(ti);
+      t.addEventListener('click', function () { stop(); go(i); });
+      thumbs.appendChild(t);
     });
-    document.getElementById('results').hidden = false;
-  }
+
+    var slides = track.children, thumbBtns = thumbs.children;
+
+    function mark(i) {
+      current = i;
+      for (var k = 0; k < slides.length; k++) {
+        slides[k].classList.toggle('is-active', k === i);
+        thumbBtns[k].classList.toggle('is-active', k === i);
+      }
+      now.textContent = pad(i + 1);
+      bar.style.width = ((i + 1) / results.length * 100) + '%';
+      var tb = thumbBtns[i];
+      thumbs.scrollTo({ left: tb.offsetLeft - thumbs.clientWidth / 2 + tb.clientWidth / 2, behavior: 'smooth' });
+    }
+    function go(i) {
+      i = (i + results.length) % results.length;
+      var s = slides[i];
+      track.scrollTo({ left: s.offsetLeft - track.clientWidth / 2 + s.clientWidth / 2, behavior: 'smooth' });
+      mark(i);
+    }
+
+    /* Keep the highlighted slide in step with manual swiping and scrolling */
+    var raf = null;
+    track.addEventListener('scroll', function () {
+      if (raf) return;
+      raf = requestAnimationFrame(function () {
+        raf = null;
+        var mid = track.scrollLeft + track.clientWidth / 2, best = 0, bestD = Infinity;
+        for (var k = 0; k < slides.length; k++) {
+          var c = slides[k].offsetLeft + slides[k].clientWidth / 2, d = Math.abs(c - mid);
+          if (d < bestD) { bestD = d; best = k; }
+        }
+        if (best !== current) mark(best);
+      });
+    }, { passive: true });
+
+    /* Mouse drag on desktop */
+    var down = false, startX = 0, startLeft = 0, moved = false;
+    track.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      down = true; moved = false; startX = e.clientX; startLeft = track.scrollLeft;
+      track.classList.add('is-dragging'); stop();
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      var dx = e.clientX - startX;
+      if (Math.abs(dx) > 5) moved = true;
+      track.scrollLeft = startLeft - dx;
+    });
+    window.addEventListener('pointerup', function () {
+      if (!down) return;
+      down = false; track.classList.remove('is-dragging');
+      go(current);
+    });
+    track.addEventListener('click', function (e) { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+
+    document.getElementById('ffTfPrev').addEventListener('click', function () { stop(); go(current - 1); });
+    document.getElementById('ffTfNext').addEventListener('click', function () { stop(); go(current + 1); });
+    wrap.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { stop(); go(current - 1); }
+      if (e.key === 'ArrowRight') { stop(); go(current + 1); }
+    });
+    track.addEventListener('touchstart', stop, { passive: true });
+
+    /* Gentle autoplay while the section is on screen, until someone interacts */
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function start() { if (reduce || userTouched || timer) return; timer = setInterval(function () { go(current + 1); }, 4500); }
+    function pause() { clearInterval(timer); timer = null; }
+    function stop() { userTouched = true; pause(); }
+    wrap.addEventListener('mouseenter', pause);
+    wrap.addEventListener('mouseleave', start);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { es.forEach(function (en) { en.isIntersecting ? start() : pause(); }); }, { threshold: 0.4 }).observe(wrap);
+    }
+
+    /* Full-size view */
+    var lbIndex = 0;
+    function showLb(i) {
+      lbIndex = (i + results.length) % results.length;
+      lbImg.src = results[lbIndex].image;
+      lbImg.alt = slides[lbIndex].querySelector('img').alt;
+      lbCount.textContent = pad(lbIndex + 1) + ' / ' + pad(results.length);
+    }
+    function openLb(i) { stop(); showLb(i); lb.hidden = false; document.body.style.overflow = 'hidden'; document.getElementById('ffLbClose').focus(); }
+    function closeLb() { lb.hidden = true; document.body.style.overflow = ''; go(lbIndex); wrap.focus({ preventScroll: true }); }
+    document.getElementById('ffLbClose').addEventListener('click', closeLb);
+    document.getElementById('ffLbPrev').addEventListener('click', function () { showLb(lbIndex - 1); });
+    document.getElementById('ffLbNext').addEventListener('click', function () { showLb(lbIndex + 1); });
+    lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+    document.addEventListener('keydown', function (e) {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') closeLb();
+      if (e.key === 'ArrowLeft') showLb(lbIndex - 1);
+      if (e.key === 'ArrowRight') showLb(lbIndex + 1);
+    });
+    var lbX = null;
+    lb.addEventListener('touchstart', function (e) { lbX = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', function (e) {
+      if (lbX === null) return;
+      var dx = e.changedTouches[0].clientX - lbX; lbX = null;
+      if (Math.abs(dx) > 50) showLb(lbIndex + (dx < 0 ? 1 : -1));
+    });
+
+    section.hidden = false;
+    requestAnimationFrame(function () { go(0); });
+  })();
 
   /* Loops */
   ['ffMarquee', 'ffStrip'].forEach(function (id) {
