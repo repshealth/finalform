@@ -189,6 +189,18 @@
     </div>
   </section>
 
+  <!-- ─── RESULTS (filled from js/config.js, hidden until there are photos) ── -->
+  <section class="ff-sec" id="results" hidden>
+    <div class="ff-shell">
+      <div class="ff-head-split">
+        <h2 class="ff-h2"><span class="thin">Real clients.</span><br>Real results.</h2>
+        <p class="ff-note">Guys who were already putting the work in. Coaching made sure it showed.</p>
+      </div>
+      <div class="ff-results" id="ffResults"></div>
+      <div style="margin-top:44px;text-align:center"><a href="#quiz" class="ff-btn ff-btn-solid">Apply For Coaching</a></div>
+    </div>
+  </section>
+
   <!-- ─── MEET DALLAS ─────────────────────────────────────────── -->
   <section class="ff-sec" id="dallas">
     <div class="ff-shell ff-coach">
@@ -400,6 +412,29 @@
     faq.querySelectorAll('.ff-faq-item').forEach(function (i) { i.classList.remove('open'); });
     if (!isOpen) item.classList.add('open');
   });
+
+  /* Client results */
+  var results = (CFG.results || []).filter(function (r) { return r && r.image; });
+  if (results.length) {
+    var grid = document.getElementById('ffResults');
+    results.forEach(function (r) {
+      var fig = document.createElement('figure');
+      fig.className = 'ff-result-card';
+      var img = document.createElement('img');
+      img.src = r.image; img.loading = 'lazy';
+      img.alt = (r.name ? r.name + "'s" : 'Client') + ' transformation';
+      fig.appendChild(img);
+      if (r.name || r.result || r.detail) {
+        var cap = document.createElement('figcaption');
+        if (r.result) { var b = document.createElement('b'); b.textContent = r.result; cap.appendChild(b); }
+        var line = [r.name, r.detail].filter(Boolean).join(' · ');
+        if (line) { var sp = document.createElement('span'); sp.textContent = line; cap.appendChild(sp); }
+        fig.appendChild(cap);
+      }
+      grid.appendChild(fig);
+    });
+    document.getElementById('results').hidden = false;
+  }
 
   /* Loops */
   ['ffMarquee', 'ffStrip'].forEach(function (id) {

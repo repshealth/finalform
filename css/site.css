@@ -541,3 +541,14 @@ html { scroll-behavior: smooth; }
   #ff-page .ff-cal .calendly-inline-widget { height: 1000px; }
   #ff-page .ff-wa-box { padding: 24px 20px; }
 }
+
+/* ─── Results ────────────────────────────────────────────────── */
+
+#ff-page .ff-results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+#ff-page .ff-result-card { position: relative; border-radius: var(--ff-r-md); overflow: hidden; border: 1px solid var(--ff-line); background: var(--ff-card); }
+#ff-page .ff-result-card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+#ff-page .ff-result-card figcaption { padding: 16px 18px 18px; border-top: 1px solid var(--ff-line); }
+#ff-page .ff-result-card figcaption b { display: block; font-family: 'Oswald', sans-serif; font-size: 1.3rem; text-transform: uppercase; color: var(--ff-red); line-height: 1.1; }
+#ff-page .ff-result-card figcaption span { display: block; font-size: 0.85rem; color: var(--ff-muted); margin-top: 4px; }
+@media (max-width: 1040px) { #ff-page .ff-results { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { #ff-page .ff-results { grid-template-columns: minmax(0, 1fr); } }

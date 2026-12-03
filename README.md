@@ -28,6 +28,7 @@ Every link and number lives in this one file, and every page reads from it. Anyt
 - `whatsapp`: Dallas's number, digits only with country code.
 - `checkout`: checkout links for the three one-off programs.
 - `price`: the price shown on each program page, e.g. `"$79"`.
+- `results`: client transformations for the homepage Results section. Put photos in `images/results/` and add a line each (image, name, result, detail). The section stays hidden until there's at least one.
 - `callVideo`: a YouTube or Vimeo link, or an `.mp4` path, for the call-booked page. Until set, a photo of Dallas shows.
 
 **Calendly redirect:** the call page watches for Calendly's "booked" message and moves people to `call-booked.html` itself. As a backup, also set the event's confirmation page in Calendly (Event settings > Confirmation page > Redirect to an external site) to `https://YOUR-DOMAIN/call-booked.html`.

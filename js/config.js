@@ -38,5 +38,16 @@ window.FF_CONFIG = {
 
   /* Video on the call-booked page. A YouTube or Vimeo link, or a path
      to an .mp4 in this repo (e.g. "videos/welcome.mp4"). */
-  callVideo: ""
+  callVideo: "",
+
+  /* Client transformations for the "Results" section on the homepage.
+     Put each photo in images/results/ (a before-and-after side by side
+     works best, portrait or square) and add a line here. Until at least
+     one is added, the whole section stays hidden.
+
+     Example:
+       { image: "images/results/marcus.jpg", name: "Marcus", result: "Down 18 lbs", detail: "12 weeks, fat loss" },
+  */
+  results: [
+  ]
 };
