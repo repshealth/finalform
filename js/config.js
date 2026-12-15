@@ -7,8 +7,8 @@ window.FF_CONFIG = {
 
   /* REPS dashboard: where quiz leads are saved. FF client slug must
      match Dallas's account in the dashboard. */
-  leadsEndpoint: "https://dashboard.jolly-heart-2b8d.workers.dev/api/forms",
-  client: "finalform",
+  leadsEndpoint: "https://repshealthgrowth.com/api/forms",
+  client: "final-form-physique",
 
   /* Calendly event link for the coaching call, e.g.
      "https://calendly.com/finalform/coaching-call".

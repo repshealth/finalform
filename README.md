@@ -23,7 +23,7 @@ Name and email from the quiz are pre-filled into Calendly so nobody types them t
 
 Every link and number lives in this one file, and every page reads from it. Anything left empty is hidden.
 
-- `leadsEndpoint`, `client`: the REPS dashboard. `client` must match Dallas's slug there (currently `finalform`).
+- `leadsEndpoint`, `client`: the REPS dashboard. `client` must match Dallas's slug there (`final-form-physique`).
 - `calendly`: the Calendly event link. Until set, the call page says booking opens shortly.
 - `whatsapp`: Dallas's number, digits only with country code.
 - `checkout`: checkout links for the three one-off programs.
