@@ -13,7 +13,7 @@ window.FF_CONFIG = {
   /* Calendly event link for the coaching call, e.g.
      "https://calendly.com/finalform/coaching-call".
      It is embedded on book-call.html. */
-  calendly: "",
+  calendly: "https://calendly.com/dbathletics/30min",
 
   /* Dallas's WhatsApp number, digits only with country code,
      e.g. "15551234567". Used on the call-booked page and the
